@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-density="comfortable">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Live monitor for BTC held across address balance bands with dated comparisons.">
+  <title>BTC Balance Monitor</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f7931a'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='38' font-family='monospace' fill='%2318120a'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#overview" aria-label="BTC Balance Monitor home">
+      <span class="coin-mark" aria-hidden="true">₿</span>
+      <span>Balance Monitor</span>
+    </a>
+    <nav class="topnav" aria-label="Primary navigation">
+      <a class="active" href="#overview">Overview</a>
+      <a href="/history.html">Daily History</a>
+      <a href="#methodology">Methodology</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">
+        <span aria-hidden="true">◐</span>
+      </button>
+      <button class="refresh-button" id="refresh-button" type="button" aria-label="Refresh live data">
+        <span class="refresh-symbol" aria-hidden="true">↻</span>
+        <span>Refresh</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="overview">
+      <div class="hero-copy">
+        <p class="eyebrow">Bitcoin · on-chain distribution</p>
+        <h1>Where is the BTC<br><span>balance moving?</span></h1>
+        <p class="lede">Daily tracking of native BTC held inside address balance bands, with exact snapshot dates and no wallet-to-person assumptions.</p>
+      </div>
+      <div class="hero-status" aria-live="polite">
+        <span class="status-dot loading" id="status-dot"></span>
+        <div>
+          <p id="status-label">Connecting to source</p>
+          <p class="status-detail" id="status-detail">Waiting for the latest dated snapshot…</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="summary-grid" aria-label="Snapshot summary">
+      <article class="summary-card featured">
+        <p class="summary-label">BTC in tracked bands</p>
+        <p class="summary-value skeleton" id="tracked-total">—</p>
+        <p class="summary-foot" id="tracked-foot">Across four non-overlapping address bands</p>
+      </article>
+      <article class="summary-card">
+        <p class="summary-label">Latest snapshot</p>
+        <p class="summary-value compact skeleton" id="latest-date">—</p>
+        <p class="summary-foot" id="latest-gap">UTC source date</p>
+      </article>
+      <article class="summary-card">
+        <p class="summary-label">Largest 30-day move</p>
+        <p class="summary-value compact skeleton" id="largest-move">—</p>
+        <p class="summary-foot" id="largest-move-label">Waiting for cohort data</p>
+      </article>
+    </section>
+
+    <section class="panel table-panel" aria-labelledby="table-title">
+      <div class="panel-heading">
+        <div>
+          <p class="section-index">01 / ADDRESS BALANCE BANDS</p>
+          <h2 id="table-title">BTC held &amp; balance change</h2>
+        </div>
+        <p class="panel-note">Green gained BTC. Red lost BTC.</p>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Balance held</th>
+              <th scope="col">BTC held<br><span id="head-latest">Latest</span></th>
+              <th scope="col">Previous snapshot<br><span id="head-previous">—</span></th>
+              <th scope="col">7-day change<br><span id="head-seven">—</span></th>
+              <th scope="col">30-day change<br><span id="head-thirty">—</span></th>
+            </tr>
+          </thead>
+          <tbody id="cohort-rows">
+            <tr class="loading-row"><td colspan="5"><span class="loader"></span>Fetching verified BTC balance data</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-footer">
+        <p id="comparison-note">Comparisons use the nearest published snapshot on or before each target date.</p>
+        <a href="https://charts.bgeometrics.com/bitcoin_distribution_coins_tables.html" target="_blank" rel="noreferrer">View raw source ↗</a>
+      </div>
+    </section>
+
+    <section class="panel table-panel" aria-labelledby="holder-title">
+      <div class="panel-heading">
+        <div>
+          <p class="section-index">02 / HOLDER COHORTS</p>
+          <h2 id="holder-title">Supply by holding period</h2>
+        </div>
+        <p class="panel-note">Based on coin age (when coins last moved on-chain).</p>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Holder cohort</th>
+              <th scope="col">BTC held<br>by cohort</th>
+              <th scope="col">Δ previous day<br><span id="holder-prev">—</span></th>
+              <th scope="col">Δ 7-day</th>
+              <th scope="col">Δ 30-day</th>
+            </tr>
+          </thead>
+          <tbody id="holder-rows">
+            <tr class="loading-row"><td colspan="5"><span class="loader"></span>Fetching holder supply</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-footer">
+        <p id="holder-note">Long-term holders and super long-term holders are the two STH/LTH analogs; see the Methodology for exact age windows.</p>
+        <a href="https://charts.bgeometrics.com/hodl_waves_supply.html" target="_blank" rel="noreferrer">View raw source ↗</a>
+      </div>
+    </section>
+
+    <section class="panel chart-panel" aria-labelledby="chart-title">
+      <div class="panel-heading chart-heading">
+        <div>
+          <p class="section-index">03 / CHART</p>
+          <h2 id="chart-title">BTC price &amp; balance overlays</h2>
+        </div>
+        <div class="range-control" role="group" aria-label="Chart date range">
+          <button type="button" data-days="30">30D</button>
+          <button type="button" data-days="90">90D</button>
+          <button type="button" data-days="365">1Y</button>
+          <button type="button" data-days="1095">3Y</button>
+          <button class="active" type="button" data-days="0">ALL</button>
+        </div>
+      </div>
+
+      <div class="chart-toolbar" role="group" aria-label="Chart overlays">
+        <div class="chart-toolbar-group">
+          <span class="chart-toolbar-label">Balance bands</span>
+          <div class="chart-toggles" id="band-toggles">
+            <button class="chart-toggle" data-key="retail" data-group="band">0.001–1</button>
+            <button class="chart-toggle" data-key="holders" data-group="band">1–10</button>
+            <button class="chart-toggle" data-key="large" data-group="band">10–100</button>
+            <button class="chart-toggle" data-key="whales" data-group="band">100+</button>
+          </div>
+        </div>
+        <div class="chart-toolbar-group">
+          <span class="chart-toolbar-label">Holders</span>
+          <div class="chart-toggles" id="holder-toggles">
+            <button class="chart-toggle" data-key="superShort" data-group="holder">Super short</button>
+            <button class="chart-toggle" data-key="short" data-group="holder">Short</button>
+            <button class="chart-toggle" data-key="long" data-group="holder">Long</button>
+            <button class="chart-toggle" data-key="superLong" data-group="holder">Super long</button>
+          </div>
+        </div>
+        <div class="chart-toolbar-group">
+          <span class="chart-toolbar-label">Price style</span>
+          <div class="chart-toggles" id="price-toggles">
+            <button class="chart-toggle active" data-key="area" data-group="price">Area</button>
+            <button class="chart-toggle" data-key="candle" data-group="price">Candles</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-wrap" id="tv-chart-wrap">
+        <div id="tv-chart" aria-label="TradingView style BTC price and balance chart"></div>
+      </div>
+      <div class="chart-caption" id="tv-caption">Loading chart…</div>
+      <div class="chart-panes" id="tv-panes" aria-label="Indicator panes"></div>
+    </section>
+
+    <section class="methodology" id="methodology" aria-labelledby="method-title">
+      <div>
+        <p class="section-index">04 / READ THIS CORRECTLY</p>
+        <h2 id="method-title">Balance bands are not owners.</h2>
+      </div>
+      <div class="method-copy">
+        <p>These figures measure the native BTC balance held inside each on-chain address band. One owner can control many addresses, while exchanges and custodians can hold bitcoin for many owners in one address. A change means BTC moved into or out of a band—it does not identify who bought or sold.</p>
+        <dl>
+          <div><dt>&lt;1 BTC</dt><dd>All addresses holding less than one whole bitcoin.</dd></div>
+          <div><dt>100+ BTC</dt><dd>Sum of the 100–1k, 1k–10k, and &gt;10k source cohorts.</dd></div>
+          <div><dt>Intervals</dt><dd>Lower bound included; upper bound excluded. The final cohort has no upper bound.</dd></div>
+          <div><dt>Holder cohorts</dt><dd>Super short &lt;1 month, short 1–6 months, long 6 months–7 years, super long 7+ years — measured by coin age (time since a coin last moved on-chain).</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>BTC Balance Monitor</p>
+    <p>Source data: <a href="https://charts.bgeometrics.com/bitcoin_distribution_coins_tables.html" target="_blank" rel="noreferrer">BGeometrics</a> · Informational only</p>
+  </footer>
+
+  <div class="tweaks-shell">
+    <button class="tweaks-trigger" id="tweaks-trigger" type="button" aria-expanded="false" aria-controls="tweaks-panel">Display</button>
+    <div class="tweaks-panel" id="tweaks-panel" hidden>
+      <div class="tweaks-head"><strong>Tweaks</strong><button id="tweaks-close" type="button" aria-label="Close display settings">×</button></div>
+      <label><span>Theme</span><select id="theme-select"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+      <label><span>Density</span><select id="density-select"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select></label>
+
+      <div class="discord-report">
+        <div class="tweaks-head discord-head"><strong>Discord daily report</strong></div>
+        <label class="discord-toggle"><input type="checkbox" id="discord-enabled"><span>Enable daily report</span></label>
+        <label class="discord-field" for="discord-webhook"><span>Webhook URL</span></label>
+        <input type="url" id="discord-webhook" class="discord-input" placeholder="https://discord.com/api/webhooks/…" autocomplete="off" spellcheck="false">
+        <label class="discord-field" for="discord-time"><span>Send time</span><input type="time" id="discord-time" class="discord-input discord-time"></label>
+        <label class="discord-field" for="discord-tz"><span>Timezone</span><input type="text" id="discord-tz" class="discord-input discord-tz" placeholder="Asia/Taipei" autocomplete="off"></label>
+        <div class="discord-status" id="discord-status" role="status"></div>
+        <div class="discord-actions">
+          <button type="button" id="discord-save" class="discord-btn discord-save">Save</button>
+          <button type="button" id="discord-test" class="discord-btn discord-test">Send test</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/vendor/lightweight-charts.js"></script>
+  <script src="/chart.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

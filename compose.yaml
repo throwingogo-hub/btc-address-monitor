@@ -1,0 +1,27 @@
+name: btc-address-monitor
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: btc-address-monitor:latest
+    container_name: btc-address-monitor
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${BTC_MONITOR_PORT:-4173}:4173"
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 4173
+    volumes:
+      - btc-monitor-data:/app/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  btc-monitor-data:

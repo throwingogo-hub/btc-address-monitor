@@ -1,0 +1,13 @@
+{
+  "name": "btc-address-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Live monitor for BTC held across address balance bands",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

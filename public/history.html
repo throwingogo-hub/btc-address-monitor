@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-density="comfortable">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Daily history of BTC held across Bitcoin address balance bands.">
+  <title>Daily History · BTC Balance Monitor</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f7931a'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='38' font-family='monospace' fill='%2318120a'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="BTC Balance Monitor home">
+      <span class="coin-mark" aria-hidden="true">₿</span>
+      <span>Balance Monitor</span>
+    </a>
+    <nav class="topnav" aria-label="Primary navigation">
+      <a href="/">Overview</a>
+      <a class="active" href="/history.html" aria-current="page">Daily History</a>
+      <a href="/#methodology">Methodology</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme"><span aria-hidden="true">◐</span></button>
+      <button class="refresh-button" id="refresh-button" type="button" aria-label="Refresh live data"><span class="refresh-symbol" aria-hidden="true">↻</span><span>Refresh</span></button>
+    </div>
+  </header>
+
+  <main class="history-main">
+    <section class="history-hero">
+      <div>
+        <p class="eyebrow">Persistent daily archive</p>
+        <h1>One row.<br><span>Every calendar day.</span></h1>
+        <p class="lede">An Excel-style ledger of native BTC held across all four address bands. Missing source days stay blank, and every delta uses the immediately preceding calendar day only.</p>
+      </div>
+      <div class="hero-status" aria-live="polite">
+        <span class="status-dot loading" id="status-dot"></span>
+        <div><p id="status-label">Loading archive</p><p class="status-detail" id="status-detail">Reading verified snapshots…</p></div>
+      </div>
+    </section>
+
+    <section class="history-toolbar" aria-label="History controls">
+      <div class="comparison-rule">
+        <p class="toolbar-label">Comparison rule</p>
+        <strong>Previous calendar day only</strong>
+        <span>No nearest-date substitution</span>
+      </div>
+      <div class="archive-stats">
+        <div><span>Calendar days</span><strong id="calendar-count">—</strong></div>
+        <div><span>Data days</span><strong id="snapshot-count">—</strong></div>
+        <div><span>Missing days</span><strong id="missing-count">—</strong></div>
+        <div><span>Archive since</span><strong id="archive-since">—</strong></div>
+        <button class="sort-button" id="sort-button" type="button" aria-label="Change date order">Newest first ↓</button>
+      </div>
+    </section>
+
+    <section class="panel history-panel" aria-labelledby="history-title">
+      <div class="panel-heading history-heading">
+        <div><p class="section-index">DAILY BTC LEDGER</p><h2 id="history-title">Balance history</h2></div>
+        <div class="history-legend"><span><i class="legend-dot gain"></i>BTC gained</span><span><i class="legend-dot loss"></i>BTC lost</span></div>
+      </div>
+      <div class="history-table-wrap">
+        <table class="history-table">
+          <thead>
+            <tr class="group-header">
+              <th rowspan="2" scope="col">Calendar date</th>
+              <th colspan="2" scope="colgroup">&lt;1 BTC</th>
+              <th colspan="2" scope="colgroup">1–10 BTC</th>
+              <th colspan="2" scope="colgroup">10–100 BTC</th>
+              <th colspan="2" scope="colgroup">100+ BTC</th>
+            </tr>
+            <tr class="field-header">
+              <th scope="col">BTC held</th><th scope="col">Δ previous day</th>
+              <th scope="col">BTC held</th><th scope="col">Δ previous day</th>
+              <th scope="col">BTC held</th><th scope="col">Δ previous day</th>
+              <th scope="col">BTC held</th><th scope="col">Δ previous day</th>
+            </tr>
+          </thead>
+          <tbody id="history-rows"><tr class="loading-row"><td colspan="9"><span class="loader"></span>Building calendar ledger</td></tr></tbody>
+        </table>
+      </div>
+      <div class="table-footer"><p id="history-note">Blank cells mean no source snapshot was published for that date. A delta is blank unless both adjacent calendar days have data.</p><a href="https://charts.bgeometrics.com/bitcoin_distribution_coins_tables.html" target="_blank" rel="noreferrer">View raw source ↗</a></div>
+    </section>
+
+    <section class="panel history-panel" aria-labelledby="holder-history-title">
+      <div class="panel-heading history-heading">
+        <div><p class="section-index">DAILY HOLDER LEDGER</p><h2 id="holder-history-title">Supply by holding period</h2></div>
+        <div class="history-legend"><span><i class="legend-dot gain"></i>BTC gained</span><span><i class="legend-dot loss"></i>BTC lost</span></div>
+      </div>
+      <div class="history-table-wrap">
+        <table class="history-table">
+          <thead>
+            <tr class="group-header">
+              <th rowspan="2" scope="col">Calendar date</th>
+              <th colspan="2" scope="colgroup">&lt;1 month</th>
+              <th colspan="2" scope="colgroup">1–6 months</th>
+              <th colspan="2" scope="colgroup">6 mo–7 yr</th>
+              <th colspan="2" scope="colgroup">7+ years</th>
+            </tr>
+            <tr class="field-header">
+              <th scope="col">BTC held</th><th scope="col">Δ prev day</th>
+              <th scope="col">BTC held</th><th scope="col">Δ prev day</th>
+              <th scope="col">BTC held</th><th scope="col">Δ prev day</th>
+              <th scope="col">BTC held</th><th scope="col">Δ prev day</th>
+            </tr>
+          </thead>
+          <tbody id="holder-history-rows"><tr class="loading-row"><td colspan="9"><span class="loader"></span>Building holder ledger</td></tr></tbody>
+        </table>
+      </div>
+      <div class="table-footer"><p id="holder-history-note">Holders are measured by coin age. Blank cells mean no source snapshot was published for that date; a delta is blank unless both adjacent calendar days have data.</p><a href="https://charts.bgeometrics.com/hodl_waves_supply.html" target="_blank" rel="noreferrer">View raw source ↗</a></div>
+    </section>
+  </main>
+
+  <footer><p>BTC Balance Monitor</p><p>Persistent archive · Docker volume <code>btc-monitor-data</code></p></footer>
+  <script src="/history.js"></script>
+</body>
+</html>

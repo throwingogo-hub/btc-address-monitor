@@ -1,0 +1,15 @@
+# Runtime cache / regenerated data (the app rebuilds these from the source).
+# A .gitkeep is committed so `COPY data ./data` works on a fresh clone.
+data/*
+!data/.gitkeep
+
+# Local test artifacts (Playwright snapshots/screenshots)
+.playwright-cli/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# OS / editor
+Thumbs.db
+.DS_Store
