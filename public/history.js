@@ -3,7 +3,7 @@ const historyState = {
   newestFirst: true
 };
 const historyStaticBuild = document.querySelector('meta[name="btc-monitor-mode"]')?.content === "static";
-const historyDataUrl = (name) => historyStaticBuild ? `/data/${name}.json` : `/api/${name}`;
+const historyDataUrl = (name) => historyStaticBuild ? `data/${name}.json` : `/api/${name}`;
 const holderHistoryState = {
   cohorts: {},
   newestFirst: true

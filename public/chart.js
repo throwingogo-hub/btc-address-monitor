@@ -17,7 +17,7 @@ const tv = {
 };
 
 const tvStaticBuild = document.querySelector('meta[name="btc-monitor-mode"]')?.content === "static";
-const tvDataUrl = (name) => tvStaticBuild ? `/data/${name}.json` : `/api/${name}`;
+const tvDataUrl = (name) => tvStaticBuild ? `data/${name}.json` : `/api/${name}`;
 
 const tvSignalMeta = {
   retail: { color: "#f7931a", label: "<1 BTC", detail: "Retail addresses", group: "band" },

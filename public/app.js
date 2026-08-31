@@ -3,7 +3,7 @@ const btc = {
 };
 
 const btcStaticBuild = document.querySelector('meta[name="btc-monitor-mode"]')?.content === "static";
-const btcDataUrl = (name) => btcStaticBuild ? `/data/${name}.json` : `/api/${name}`;
+const btcDataUrl = (name) => btcStaticBuild ? `data/${name}.json` : `/api/${name}`;
 
 const elements = {
   statusDot: document.querySelector("#status-dot"),
