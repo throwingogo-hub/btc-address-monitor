@@ -125,54 +125,101 @@
       </div>
     </section>
 
-    <section class="panel chart-panel" aria-labelledby="chart-title">
-      <div class="panel-heading chart-heading">
-        <div>
-          <p class="section-index">03 / CHART</p>
-          <h2 id="chart-title">BTC price &amp; balance overlays</h2>
+    <section class="panel chart-panel" id="market-structure" aria-labelledby="chart-title">
+      <header class="chart-heading">
+        <div class="chart-title-block">
+          <p class="section-index">03 / MARKET STRUCTURE</p>
+          <h2 id="chart-title">Price leads. Supply answers.</h2>
+          <p class="chart-deck">Read BTC price beside the address and holder cohorts that are actually moving.</p>
         </div>
         <div class="range-control" role="group" aria-label="Chart date range">
           <button type="button" data-days="30">30D</button>
           <button type="button" data-days="90">90D</button>
-          <button type="button" data-days="365">1Y</button>
+          <button class="active" type="button" data-days="365">1Y</button>
           <button type="button" data-days="1095">3Y</button>
-          <button class="active" type="button" data-days="0">ALL</button>
+          <button type="button" data-days="0">ALL</button>
+        </div>
+      </header>
+
+      <div class="market-tape" aria-label="Price range summary">
+        <div class="market-tape-item market-tape-primary">
+          <span>BTC / USD</span>
+          <strong id="tv-price">—</strong>
+          <small id="tv-price-date">Loading latest close</small>
+        </div>
+        <div class="market-tape-item">
+          <span>Period return</span>
+          <strong id="tv-return">—</strong>
+          <small id="tv-return-detail">Across selected range</small>
+        </div>
+        <div class="market-tape-item">
+          <span>Range high</span>
+          <strong id="tv-high">—</strong>
+          <small id="tv-high-date">—</small>
+        </div>
+        <div class="market-tape-item">
+          <span>Range low</span>
+          <strong id="tv-low">—</strong>
+          <small id="tv-low-date">—</small>
         </div>
       </div>
 
-      <div class="chart-toolbar" role="group" aria-label="Chart overlays">
-        <div class="chart-toolbar-group">
-          <span class="chart-toolbar-label">Balance bands</span>
-          <div class="chart-toggles" id="band-toggles">
-            <button class="chart-toggle" data-key="retail" data-group="band">0.001–1</button>
-            <button class="chart-toggle" data-key="holders" data-group="band">1–10</button>
-            <button class="chart-toggle" data-key="large" data-group="band">10–100</button>
-            <button class="chart-toggle" data-key="whales" data-group="band">100+</button>
+      <div class="price-stage">
+        <div class="chart-commandbar">
+          <div>
+            <span class="chart-kicker">Price discovery</span>
+            <strong>BTC market price</strong>
+          </div>
+          <div class="price-control" role="group" aria-label="Price chart style">
+            <button class="chart-toggle active" data-key="line" data-group="price" type="button">Line</button>
+            <button class="chart-toggle" data-key="candle" data-group="price" type="button">Candles</button>
           </div>
         </div>
-        <div class="chart-toolbar-group">
-          <span class="chart-toolbar-label">Holders</span>
-          <div class="chart-toggles" id="holder-toggles">
-            <button class="chart-toggle" data-key="superShort" data-group="holder">Super short</button>
-            <button class="chart-toggle" data-key="short" data-group="holder">Short</button>
-            <button class="chart-toggle" data-key="long" data-group="holder">Long</button>
-            <button class="chart-toggle" data-key="superLong" data-group="holder">Super long</button>
-          </div>
+        <div class="chart-wrap" id="tv-chart-wrap">
+          <div id="tv-chart" aria-label="BTC price chart"></div>
         </div>
-        <div class="chart-toolbar-group">
-          <span class="chart-toolbar-label">Price style</span>
-          <div class="chart-toggles" id="price-toggles">
-            <button class="chart-toggle active" data-key="area" data-group="price">Area</button>
-            <button class="chart-toggle" data-key="candle" data-group="price">Candles</button>
-          </div>
-        </div>
+        <div class="chart-caption" id="tv-caption">Loading market data…</div>
       </div>
 
-      <div class="chart-wrap" id="tv-chart-wrap">
-        <div id="tv-chart" aria-label="TradingView style BTC price and balance chart"></div>
+      <div class="comparison-lab">
+        <aside class="signal-picker" aria-label="Comparison series">
+          <div class="signal-picker-head">
+            <span class="chart-kicker">Supply signals</span>
+            <strong>Choose cohorts</strong>
+            <p>Every active line is rebased to 100 at the start of the selected range.</p>
+          </div>
+          <div class="signal-group">
+            <span class="signal-group-label">Address balance</span>
+            <div class="signal-buttons" id="band-toggles">
+              <button class="signal-toggle" style="--signal:#f7931a" data-key="retail" data-group="band" type="button"><i></i><span>&lt;1 BTC</span></button>
+              <button class="signal-toggle" style="--signal:#8bc34a" data-key="holders" data-group="band" type="button"><i></i><span>1–10 BTC</span></button>
+              <button class="signal-toggle" style="--signal:#42a5f5" data-key="large" data-group="band" type="button"><i></i><span>10–100 BTC</span></button>
+              <button class="signal-toggle active" aria-pressed="true" style="--signal:#ab78d1" data-key="whales" data-group="band" type="button"><i></i><span>100+ BTC</span></button>
+            </div>
+          </div>
+          <div class="signal-group">
+            <span class="signal-group-label">Coin age</span>
+            <div class="signal-buttons" id="holder-toggles">
+              <button class="signal-toggle" style="--signal:#ff6b63" data-key="superShort" data-group="holder" type="button"><i></i><span>&lt;1 month</span></button>
+              <button class="signal-toggle" style="--signal:#ffb347" data-key="short" data-group="holder" type="button"><i></i><span>1–6 months</span></button>
+              <button class="signal-toggle active" aria-pressed="true" style="--signal:#63c98b" data-key="long" data-group="holder" type="button"><i></i><span>6mo–7y</span></button>
+              <button class="signal-toggle" style="--signal:#d563c9" data-key="superLong" data-group="holder" type="button"><i></i><span>7+ years</span></button>
+            </div>
+          </div>
+        </aside>
+
+        <div class="comparison-stage">
+          <div class="comparison-head">
+            <div>
+              <span class="chart-kicker">Relative movement</span>
+              <strong>Rebased supply performance</strong>
+            </div>
+            <span class="comparison-basis">START = 100</span>
+          </div>
+          <div id="tv-comparison" aria-label="Normalized cohort comparison chart"></div>
+          <div class="comparison-legend" id="tv-legend" aria-live="polite"></div>
+        </div>
       </div>
-      <div class="chart-caption" id="tv-caption">Loading chart…</div>
-      <div class="chart-panes" id="tv-panes" aria-label="Indicator panes"></div>
     </section>
 
     <section class="methodology" id="methodology" aria-labelledby="method-title">
