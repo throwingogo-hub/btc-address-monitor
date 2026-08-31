@@ -1,8 +1,10 @@
 .git
+.gitattributes
+.github
 .gitignore
 .playwright-cli
-node_modules
-npm-debug.log*
 README.md
 Start BTC Address Monitor.cmd
+node_modules
+npm-debug.log*
 work
