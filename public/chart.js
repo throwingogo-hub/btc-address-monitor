@@ -14,6 +14,9 @@ const tv = {
   candleData: []
 };
 
+const tvStaticBuild = document.querySelector('meta[name="btc-monitor-mode"]')?.content === "static";
+const tvDataUrl = (name) => tvStaticBuild ? `/data/${name}.json` : `/api/${name}`;
+
 const tvBandMeta = {
   retail: { color: "#f7931a", label: "0.001–1 BTC" },
   holders: { color: "#4caf50", label: "1–10 BTC" },
@@ -215,8 +218,8 @@ async function tvLoad() {
   if (!tvInit()) return;
   try {
     const [seriesRes, distRes] = await Promise.all([
-      fetch("/api/btc-series", { cache: "no-store" }).then((r) => r.json()),
-      fetch("/api/btc-distribution", { cache: "no-store" }).then((r) => r.json())
+      fetch(tvDataUrl("btc-series"), { cache: "no-store" }).then((r) => r.json()),
+      fetch(tvDataUrl("btc-distribution"), { cache: "no-store" }).then((r) => r.json())
     ]);
     tv.priceData = tvMapValue(seriesRes.price || []);
     tv.candleData = seriesRes.candles || [];

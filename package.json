@@ -4,6 +4,7 @@
   "private": true,
   "description": "Live monitor for BTC held across address balance bands",
   "scripts": {
+    "build:pages": "node scripts/build-pages.js",
     "start": "node server.js",
     "test": "node --test"
   },

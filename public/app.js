@@ -2,6 +2,9 @@ const btc = {
   payload: null
 };
 
+const btcStaticBuild = document.querySelector('meta[name="btc-monitor-mode"]')?.content === "static";
+const btcDataUrl = (name) => btcStaticBuild ? `/data/${name}.json` : `/api/${name}`;
+
 const elements = {
   statusDot: document.querySelector("#status-dot"),
   statusLabel: document.querySelector("#status-label"),
@@ -146,7 +149,7 @@ function renderHolderTable() {
 
 async function loadHolderData() {
   try {
-    const response = await fetch("/api/btc-series", { cache: "no-store" });
+    const response = await fetch(btcDataUrl("btc-series"), { cache: "no-store" });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || "Failed to load holder supply.");
     holderRaw.meta = data.holderDefinitions || [];
@@ -184,7 +187,8 @@ async function loadData(force = false) {
   elements.refreshButton.classList.add("spinning");
   elements.statusDot.className = "status-dot loading";
   try {
-    const response = await fetch(`/api/btc-distribution${force ? "?refresh=1" : ""}`, { cache: "no-store" });
+    const endpoint = btcStaticBuild ? btcDataUrl("btc-distribution") : `${btcDataUrl("btc-distribution")}${force ? "?refresh=1" : ""}`;
+    const response = await fetch(endpoint, { cache: "no-store" });
     const payload = await response.json();
     if (!response.ok) throw new Error(payload.detail || payload.error || "Request failed.");
     render(payload);
@@ -310,9 +314,21 @@ async function testReport() {
   }
 }
 
-discordElements.save.addEventListener("click", saveReportConfig);
-discordElements.test.addEventListener("click", testReport);
-loadReportConfig();
+if (btcStaticBuild) {
+  discordElements.enabled.disabled = true;
+  discordElements.webhook.disabled = true;
+  discordElements.time.disabled = true;
+  discordElements.timezone.disabled = true;
+  discordElements.save.disabled = true;
+  discordElements.test.disabled = true;
+  discordElements.webhook.value = "";
+  discordElements.webhook.placeholder = "Available in the self-hosted Docker edition";
+  discordStatus("Discord reports are disabled on static GitHub Pages to keep webhook secrets private.");
+} else {
+  discordElements.save.addEventListener("click", saveReportConfig);
+  discordElements.test.addEventListener("click", testReport);
+  loadReportConfig();
+}
 
 loadData();
 loadHolderData();

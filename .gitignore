@@ -9,6 +9,7 @@ data/*
 # Node
 node_modules/
 npm-debug.log*
+_site/
 
 # OS / editor
 Thumbs.db

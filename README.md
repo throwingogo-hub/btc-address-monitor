@@ -1,5 +1,9 @@
 # BTC Address Monitor
 
+Live dashboard: **https://throwingogo-hub.github.io/**
+
+The GitHub Pages edition is a read-only dashboard refreshed by GitHub Actions every six hours. Discord report configuration remains available only in the self-hosted Docker edition so webhook URLs are never exposed to browsers or committed to Git.
+
 A local web app that tracks the amount of native BTC held inside non-overlapping on-chain address balance bands and by coin-age holder cohort:
 
 **Balance bands**

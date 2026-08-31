@@ -2,6 +2,8 @@ const historyState = {
   payload: null,
   newestFirst: true
 };
+const historyStaticBuild = document.querySelector('meta[name="btc-monitor-mode"]')?.content === "static";
+const historyDataUrl = (name) => historyStaticBuild ? `/data/${name}.json` : `/api/${name}`;
 const holderHistoryState = {
   cohorts: {},
   newestFirst: true
@@ -184,7 +186,8 @@ async function loadHistory(force = false) {
   historyElements.refreshButton.classList.add("spinning");
   historyElements.statusDot.className = "status-dot loading";
   try {
-    const response = await fetch(`/api/btc-distribution${force ? "?refresh=1" : ""}`, { cache: "no-store" });
+    const endpoint = historyStaticBuild ? historyDataUrl("btc-distribution") : `${historyDataUrl("btc-distribution")}${force ? "?refresh=1" : ""}`;
+    const response = await fetch(endpoint, { cache: "no-store" });
     const payload = await response.json();
     if (!response.ok) throw new Error(payload.detail || payload.error || "Request failed.");
     historyState.payload = payload;
@@ -200,7 +203,7 @@ async function loadHistory(force = false) {
 
 async function loadHolderHistory() {
   try {
-    const response = await fetch("/api/btc-series", { cache: "no-store" });
+    const response = await fetch(historyDataUrl("btc-series"), { cache: "no-store" });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || "Failed to load holder history.");
     holderHistoryState.cohorts = data.holderCohorts || {};
